@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Barre studio | Academia automatizada</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Barre studio inicio">
+        <span class="brand-mark">B</span>
+        <span>Barre studio</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#horario">Clases</a>
+        <a href="#inscripcion">Inscripcion</a>
+        <a href="#automatizacion">Automatizacion</a>
+        <a href="#planes">Planes</a>
+      </nav>
+      <a class="top-action" href="#inscripcion">Reservar</a>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-label="Barre studio">
+        <div class="hero-media" role="img" aria-label="Estudio boutique de barre con barras, espejos y colchonetas"></div>
+        <div class="hero-overlay">
+          <p class="eyebrow">Academia de barre sin recepcion manual</p>
+          <h1>Barre studio</h1>
+          <p class="hero-copy">
+            Reservas, pagos, inscripcion, check-in, lista de espera y recordatorios conectados en una sola experiencia para alumnas y administracion.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#inscripcion">Inscribirme</a>
+            <a class="button secondary" href="#horario">Ver horario</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ops-strip" aria-label="Indicadores de automatizacion">
+        <div>
+          <strong id="reservasHoy">42</strong>
+          <span>reservas hoy</span>
+        </div>
+        <div>
+          <strong id="ocupacion">84%</strong>
+          <span>ocupacion promedio</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>llamadas necesarias</span>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <span>ventas y altas</span>
+        </div>
+      </section>
+
+      <section class="section studio-dashboard" id="automatizacion">
+        <div class="section-heading">
+          <p class="eyebrow">Panel operativo</p>
+          <h2>Todo lo que haria recepcion, automatizado</h2>
+          <p>La academia confirma cupos, cobra membresias, avisa a alumnas y mueve la lista de espera sin intervencion del staff.</p>
+        </div>
+
+        <div class="automation-grid">
+          <article class="automation-card">
+            <span class="icon">OK</span>
+            <h3>Reservas inteligentes</h3>
+            <p>Cupos por clase, cancelacion con politica, lista de espera y liberacion automatica cuando alguien cancela.</p>
+          </article>
+          <article class="automation-card">
+            <span class="icon">$</span>
+            <h3>Pagos y membresias</h3>
+            <p>Planes recurrentes, pases sueltos, vencimientos, factura simulada y bloqueo si la membresia esta expirada.</p>
+          </article>
+          <article class="automation-card">
+            <span class="icon">UP</span>
+            <h3>Alta sin mostrador</h3>
+            <p>Formulario de ingreso, objetivo fitness, aceptacion de politicas y perfil listo para reservar en minutos.</p>
+          </article>
+          <article class="automation-card">
+            <span class="icon">IN</span>
+            <h3>Check-in autonomo</h3>
+            <p>Registro desde movil al llegar, control de asistencia y reporte de ausencias para reactivar alumnas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section scheduler" id="horario">
+        <div class="section-heading compact">
+          <p class="eyebrow">Horario en vivo</p>
+          <h2>Reserva tu proxima clase</h2>
+        </div>
+
+        <div class="tool-layout">
+          <div class="class-list" id="classList" aria-live="polite"></div>
+          <aside class="panel">
+            <h3>Tu reserva</h3>
+            <div class="summary-line">
+              <span>Clase</span>
+              <strong id="selectedClass">Selecciona una clase</strong>
+            </div>
+            <div class="summary-line">
+              <span>Estado</span>
+              <strong id="selectedStatus">Pendiente</strong>
+            </div>
+            <div class="summary-line">
+              <span>Recordatorio</span>
+              <strong>WhatsApp + email</strong>
+            </div>
+            <button class="button primary full" id="reserveBtn" type="button">Confirmar reserva</button>
+            <p class="small-note" id="reserveNote">El sistema asignara cupo o lista de espera automaticamente.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section enrollment" id="inscripcion">
+        <div class="section-heading compact">
+          <p class="eyebrow">Inscripcion digital</p>
+          <h2>Alta de alumna en 90 segundos</h2>
+        </div>
+
+        <form class="signup-form" id="signupForm">
+          <label>
+            Nombre completo
+            <input name="name" type="text" placeholder="Ej. Mariana Lopez" required />
+          </label>
+          <label>
+            Telefono
+            <input name="phone" type="tel" placeholder="+52 55 0000 0000" required />
+          </label>
+          <label>
+            Objetivo
+            <select name="goal" required>
+              <option value="">Selecciona</option>
+              <option>Tonificar y postura</option>
+              <option>Fuerza de bajo impacto</option>
+              <option>Rehabilitacion suave</option>
+              <option>Rutina constante</option>
+            </select>
+          </label>
+          <label>
+            Plan
+            <select name="plan" required>
+              <option value="">Selecciona</option>
+              <option value="Intro">Clase intro</option>
+              <option value="Essential">Essential 8</option>
+              <option value="Unlimited">Unlimited</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" required />
+            Acepto politicas de cancelacion y salud.
+          </label>
+          <button class="button primary" type="submit">Crear perfil y cobrar</button>
+        </form>
+
+        <div class="result-panel" id="resultPanel" aria-live="polite">
+          <span class="status-dot"></span>
+          <p>Cuando envies el formulario, se generara perfil, pago, bienvenida y primera reserva sugerida.</p>
+        </div>
+      </section>
+
+      <section class="section plans" id="planes">
+        <div class="section-heading compact">
+          <p class="eyebrow">Venta automatica</p>
+          <h2>Planes listos para cobrar</h2>
+        </div>
+        <div class="plans-grid">
+          <article class="plan">
+            <h3>Intro</h3>
+            <p class="price">$220</p>
+            <p>1 clase de prueba con recordatorio y seguimiento posterior.</p>
+            <button class="button ghost" type="button" data-plan="Intro">Elegir</button>
+          </article>
+          <article class="plan featured">
+            <h3>Essential 8</h3>
+            <p class="price">$1,450</p>
+            <p>8 clases mensuales, renovacion automatica y congelamiento simple.</p>
+            <button class="button primary" type="button" data-plan="Essential">Elegir</button>
+          </article>
+          <article class="plan">
+            <h3>Unlimited</h3>
+            <p class="price">$2,200</p>
+            <p>Clases ilimitadas, prioridad en lista de espera y metricas de asistencia.</p>
+            <button class="button ghost" type="button" data-plan="Unlimited">Elegir</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section messages">
+        <div class="section-heading compact">
+          <p class="eyebrow">Mensajes que salen solos</p>
+          <h2>Automatizaciones activas</h2>
+        </div>
+        <div class="message-feed" id="messageFeed"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>Barre studio</strong>
+      <span>Demo funcional para reservas, inscripcion, pagos y operacion sin recepcionista.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
